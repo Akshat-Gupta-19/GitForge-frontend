@@ -1,0 +1,321 @@
+.repository-page {
+  min-height: calc(100vh - 70px);
+  padding: 35px 45px;
+  background: #f7f8fa;
+  color: #1f2937;
+}
+
+.repository-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 25px;
+}
+
+.repository-title-row {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.repository-title-row h1 {
+  margin: 0;
+  font-size: 28px;
+  font-weight: 700;
+}
+
+.repository-icon {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 36px;
+  height: 36px;
+  border-radius: 8px;
+  background: #111827;
+  color: white;
+  font-size: 15px;
+}
+
+.repository-header p {
+  margin: 8px 0 0 48px;
+  color: #6b7280;
+  font-size: 14px;
+}
+
+/* Breadcrumb */
+
+.repository-breadcrumb {
+  display: flex;
+  align-items: center;
+  gap: 15px;
+  padding: 12px 15px;
+  background: white;
+  border: 1px solid #e5e7eb;
+  border-radius: 8px;
+  margin-bottom: 18px;
+}
+
+.back-button {
+  border: 1px solid #d1d5db;
+  background: white;
+  border-radius: 6px;
+  padding: 7px 12px;
+  font-size: 13px;
+  cursor: pointer;
+  transition: 0.2s;
+}
+
+.back-button:hover:not(:disabled) {
+  background: #f3f4f6;
+}
+
+
+.breadcrumb-path {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  overflow: hidden;
+}
+
+.breadcrumb-item {
+  color: #374151;
+  font-size: 14px;
+  font-weight: 500;
+  cursor: pointer;
+}
+
+.breadcrumb-item:hover {
+  color: #2563eb;
+}
+
+.breadcrumb-item.root {
+  font-weight: 600;
+}
+
+.breadcrumb-separator {
+  color: #9ca3af;
+}
+
+/* Main */
+
+.repository-content {
+  display: grid;
+  grid-template-columns: 330px minmax(0, 1fr);
+  gap: 18px;
+  min-height: 620px;
+}
+
+/* File Explorer */
+
+.file-explorer {
+  background: white;
+  border: 1px solid #e5e7eb;
+  border-radius: 9px;
+  overflow: hidden;
+}
+
+.explorer-header {
+  height: 50px;
+  padding: 0 16px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  border-bottom: 1px solid #e5e7eb;
+  font-size: 14px;
+  font-weight: 700;
+}
+
+.file-count {
+  min-width: 24px;
+  padding: 3px 7px;
+  border-radius: 12px;
+  background: #f3f4f6;
+  color: #6b7280;
+  text-align: center;
+  font-size: 11px;
+}
+
+.file-list {
+  max-height: 570px;
+  overflow-y: auto;
+}
+
+.file-row {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  min-height: 45px;
+  padding: 0 16px;
+  border-bottom: 1px solid #f1f1f1;
+  cursor: pointer;
+  transition: background 0.15s;
+}
+
+.file-row:hover {
+  background: #f8fafc;
+}
+
+.folder-row {
+  font-weight: 600;
+}
+
+.selected-file {
+  background: #eef2ff;
+}
+
+.selected-file:hover {
+  background: #e5e7ff;
+}
+
+.file-icon {
+  width: 22px;
+  text-align: center;
+  flex-shrink: 0;
+}
+
+.file-name {
+  overflow: hidden;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+  font-size: 14px;
+}
+
+.empty-files {
+  padding: 35px 20px;
+  text-align: center;
+  color: #9ca3af;
+  font-size: 14px;
+}
+
+/* Code Viewer */
+
+.code-viewer {
+  min-width: 0;
+  background: #111827;
+  border: 1px solid #1f2937;
+  border-radius: 9px;
+  overflow: hidden;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.08);
+}
+
+.code-header {
+  height: 50px;
+  padding: 0 18px;
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  background: #1f2937;
+  color: #e5e7eb;
+  border-bottom: 1px solid #374151;
+  font-size: 13px;
+  font-weight: 600;
+}
+
+.code-file-icon {
+  font-size: 14px;
+}
+
+.code-content {
+  margin: 0;
+  padding: 22px;
+  min-height: 570px;
+  overflow: auto;
+  color: #e5e7eb;
+  font-family: "SFMono-Regular", Consolas, "Liberation Mono",
+    Menlo, monospace;
+  font-size: 13px;
+  line-height: 1.7;
+  white-space: pre;
+}
+
+.code-loading {
+  padding: 30px;
+  color: #9ca3af;
+  font-size: 14px;
+}
+
+.code-empty {
+  min-height: 620px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  color: #9ca3af;
+  padding: 30px;
+}
+
+.code-empty-icon {
+  font-family: monospace;
+  font-size: 42px;
+  font-weight: 700;
+  color: #6b7280;
+  margin-bottom: 15px;
+}
+
+.code-empty h3 {
+  margin: 0 0 8px;
+  color: #d1d5db;
+  font-size: 18px;
+}
+
+.code-empty p {
+  margin: 0;
+  max-width: 350px;
+  line-height: 1.6;
+  font-size: 13px;
+}
+
+/* Loading */
+
+.repository-loading {
+  min-height: 70vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 18px;
+  color: #6b7280;
+}
+
+/* Responsive */
+
+@media (max-width: 900px) {
+  .repository-page {
+    padding: 25px 20px;
+  }
+
+  .repository-content {
+    grid-template-columns: 1fr;
+  }
+
+  .file-explorer {
+    width: 100%;
+  }
+
+  .code-viewer {
+    min-height: 500px;
+  }
+}
+
+@media (max-width: 600px) {
+  .repository-page {
+    padding: 20px 12px;
+  }
+
+  .repository-title-row h1 {
+    font-size: 22px;
+  }
+
+  .repository-header p {
+    margin-left: 0;
+  }
+
+  .repository-breadcrumb {
+    flex-wrap: wrap;
+  }
+
+  .breadcrumb-path {
+    max-width: 100%;
+    overflow-x: auto;
+  }
+}

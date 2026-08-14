@@ -1,0 +1,95 @@
+/* =========================
+   MAIN NAVBAR
+========================= */
+
+.main-navbar {
+  height: 70px;
+  width: 100%;
+
+  background-color: #24292f;
+  color: white;
+
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+
+  padding: 0 30px;
+
+  box-sizing: border-box;
+}
+
+
+/* =========================
+   NAVBAR LINKS
+========================= */
+
+.main-navbar a {
+  color: white;
+  text-decoration: none;
+}
+
+
+/* =========================
+   LOGO
+========================= */
+
+.main-navbar > a > div {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+
+/* =========================
+   RIGHT SIDE
+========================= */
+
+.main-navbar > div {
+  display: flex;
+  gap: 25px;
+  align-items: center;
+}
+
+
+/* =========================
+   NAVBAR TEXT
+========================= */
+
+.main-navbar p {
+  margin: 0;
+
+  font-size: 14px;
+  font-weight: 500;
+
+  transition: 0.2s ease;
+}
+
+
+/* =========================
+   HOVER
+========================= */
+
+.main-navbar > div a:hover p {
+  color: #58a6ff;
+}
+
+
+/* =========================
+   MOBILE
+========================= */
+
+@media (max-width: 600px) {
+
+  .main-navbar {
+    padding: 0 15px;
+  }
+
+  .main-navbar > div {
+    gap: 12px;
+  }
+
+  .main-navbar p {
+    font-size: 13px;
+  }
+
+}

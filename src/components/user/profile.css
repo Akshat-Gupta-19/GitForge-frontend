@@ -1,0 +1,580 @@
+/* =====================================================
+   PROFILE NAVIGATION
+===================================================== */
+
+.profile-navigation {
+  width: 100%;
+
+  background: #111827;
+
+  border-bottom: 1px solid #252f3f;
+
+  padding-left: 45px;
+
+  box-sizing: border-box;
+}
+
+
+/* =====================================================
+   PROFILE PAGE
+===================================================== */
+
+.profile-page-wrapper {
+  width: 100%;
+  min-height: calc(100vh - 120px);
+
+  display: grid;
+
+  grid-template-columns: 285px minmax(0, 1fr);
+
+  gap: 28px;
+
+  padding: 38px 45px;
+
+  box-sizing: border-box;
+
+  background:
+    linear-gradient(
+      180deg,
+      #f8fafc 0%,
+      #f3f4f6 100%
+    );
+
+  color: #24292f;
+}
+
+
+/* =====================================================
+   PROFILE CARD
+===================================================== */
+
+.user-profile-section {
+  width: 100%;
+
+  align-self: start;
+
+  display: flex;
+
+  flex-direction: column;
+
+  align-items: center;
+
+  padding: 32px 25px 25px;
+
+  box-sizing: border-box;
+
+  background: rgba(255, 255, 255, 0.96);
+
+  border: 1px solid #e1e5ea;
+
+  border-radius: 14px;
+
+  box-shadow:
+    0 1px 2px rgba(0, 0, 0, 0.03),
+    0 8px 30px rgba(0, 0, 0, 0.04);
+}
+
+
+/* =====================================================
+   PROFILE AVATAR
+===================================================== */
+
+.profile-image {
+  width: 128px;
+  height: 128px;
+
+  display: flex;
+
+  align-items: center;
+
+  justify-content: center;
+
+  margin-bottom: 18px;
+
+  border-radius: 50%;
+
+  background:
+    linear-gradient(
+      145deg,
+      #111827,
+      #374151
+    );
+
+  color: #ffffff;
+
+  font-size: 44px;
+
+  font-weight: 700;
+
+  letter-spacing: -1px;
+
+  border: 5px solid #ffffff;
+
+  box-shadow:
+    0 0 0 1px #d8dee4,
+    0 8px 22px rgba(17, 24, 39, 0.16);
+
+  user-select: none;
+}
+
+
+/* =====================================================
+   USERNAME
+===================================================== */
+
+.name {
+  width: 100%;
+
+  text-align: center;
+}
+
+.name h3 {
+  margin: 0;
+
+  color: #111827;
+
+  font-size: 23px;
+
+  line-height: 1.3;
+
+  font-weight: 700;
+
+  letter-spacing: -0.4px;
+
+  word-break: break-word;
+}
+
+
+/* =====================================================
+   PROFILE SUBTITLE
+===================================================== */
+
+.profile-subtitle {
+  margin: 5px 0 0;
+
+  color: #6b7280;
+
+  font-size: 13px;
+
+  font-weight: 500;
+}
+
+
+/* =====================================================
+   FOLLOW BUTTON
+===================================================== */
+
+.follow-btn {
+  width: 100%;
+
+  height: 40px;
+
+  margin: 22px 0 17px;
+
+  border: 1px solid #d0d7de;
+
+  border-radius: 7px;
+
+  background: #f6f8fa;
+
+  color: #24292f;
+
+  font-size: 14px;
+
+  font-weight: 600;
+
+  cursor: pointer;
+
+  transition:
+    background 0.18s ease,
+    border-color 0.18s ease,
+    transform 0.18s ease;
+}
+
+.follow-btn:hover {
+  background: #eef1f4;
+
+  border-color: #a8b1bb;
+
+  transform: translateY(-1px);
+}
+
+.follow-btn:active {
+  transform: translateY(0);
+}
+
+
+/* =====================================================
+   FOLLOWERS
+===================================================== */
+
+.follower {
+  width: 100%;
+
+  display: flex;
+
+  align-items: center;
+
+  justify-content: center;
+
+  gap: 14px;
+
+  color: #57606a;
+
+  font-size: 13px;
+}
+
+.follower span {
+  white-space: nowrap;
+}
+
+.follower strong {
+  color: #24292f;
+
+  font-weight: 700;
+}
+
+
+/* =====================================================
+   PROFILE DIVIDER
+===================================================== */
+
+.profile-divider {
+  width: 100%;
+
+  height: 1px;
+
+  margin: 25px 0 18px;
+
+  background: #e5e7eb;
+}
+
+
+/* =====================================================
+   PROFILE INFO
+===================================================== */
+
+.profile-info {
+  width: 100%;
+
+  display: flex;
+
+  flex-direction: column;
+
+  gap: 12px;
+}
+
+.profile-info div {
+  display: flex;
+
+  align-items: center;
+
+  gap: 10px;
+
+  color: #57606a;
+
+  font-size: 13px;
+}
+
+.info-icon {
+  width: 20px;
+
+  color: #8b949e;
+
+  text-align: center;
+
+  font-size: 11px;
+}
+
+
+/* =====================================================
+   LOGOUT
+===================================================== */
+
+.profile-logout {
+  width: 100%;
+
+  height: 38px;
+
+  margin-top: 24px;
+
+  border: 1px solid #d0d7de;
+
+  border-radius: 7px;
+
+  background: #ffffff;
+
+  color: #cf222e;
+
+  font-size: 13px;
+
+  font-weight: 600;
+
+  cursor: pointer;
+
+  transition:
+    background 0.18s ease,
+    border-color 0.18s ease;
+}
+
+.profile-logout:hover {
+  background: #fff1f0;
+
+  border-color: #cf222e;
+}
+
+
+/* =====================================================
+   CONTRIBUTION CARD
+===================================================== */
+
+.heat-map-section {
+  width: 100%;
+
+  min-width: 0;
+
+  align-self: start;
+
+  background: #ffffff;
+
+  border: 1px solid #e1e5ea;
+
+  border-radius: 14px;
+
+  padding: 30px 32px 34px;
+
+  box-sizing: border-box;
+
+  box-shadow:
+    0 1px 2px rgba(0, 0, 0, 0.03),
+    0 8px 30px rgba(0, 0, 0, 0.04);
+
+  overflow: hidden;
+}
+
+
+/* =====================================================
+   HEATMAP HEADER
+===================================================== */
+
+.heatmap-header {
+  display: flex;
+
+  align-items: flex-start;
+
+  justify-content: space-between;
+
+  gap: 20px;
+}
+
+.heatmap-header h2 {
+  margin: 0;
+
+  color: #111827;
+
+  font-size: 21px;
+
+  font-weight: 700;
+
+  letter-spacing: -0.3px;
+}
+
+.heatmap-header p {
+  margin: 6px 0 0;
+
+  color: #6b7280;
+
+  font-size: 13px;
+}
+
+
+/* =====================================================
+   ACTIVITY BADGE
+===================================================== */
+
+.activity-badge {
+  flex-shrink: 0;
+
+  padding: 5px 10px;
+
+  border-radius: 20px;
+
+  background: #f3f4f6;
+
+  border: 1px solid #e5e7eb;
+
+  color: #6b7280;
+
+  font-size: 11px;
+
+  font-weight: 600;
+}
+
+
+/* =====================================================
+   DIVIDER
+===================================================== */
+
+.heatmap-divider {
+  width: 100%;
+
+  height: 1px;
+
+  margin: 22px 0 24px;
+
+  background: #e5e7eb;
+}
+
+
+/* =====================================================
+   HEATMAP CONTAINER
+===================================================== */
+
+.heat-map-container {
+  width: 100%;
+
+  min-width: 0;
+
+  overflow-x: auto;
+
+  overflow-y: hidden;
+
+  padding-bottom: 8px;
+
+  box-sizing: border-box;
+}
+
+.HeatMapProfile {
+  max-width: none;
+}
+
+
+/* =====================================================
+   SCROLLBAR
+===================================================== */
+
+.heat-map-container::-webkit-scrollbar {
+  height: 6px;
+}
+
+.heat-map-container::-webkit-scrollbar-track {
+  background: #f6f8fa;
+
+  border-radius: 10px;
+}
+
+.heat-map-container::-webkit-scrollbar-thumb {
+  background: #d0d7de;
+
+  border-radius: 10px;
+}
+
+
+/* =====================================================
+   TABLET
+===================================================== */
+
+@media screen and (max-width: 1000px) {
+
+  .profile-page-wrapper {
+    grid-template-columns: 245px minmax(0, 1fr);
+
+    gap: 22px;
+
+    padding: 30px;
+  }
+
+  .profile-navigation {
+    padding-left: 30px;
+  }
+
+  .user-profile-section {
+    padding: 28px 20px;
+  }
+
+  .heat-map-section {
+    padding: 26px;
+  }
+
+}
+
+
+/* =====================================================
+   MOBILE
+===================================================== */
+
+@media screen and (max-width: 750px) {
+
+  .profile-navigation {
+    padding-left: 10px;
+
+    overflow-x: auto;
+  }
+
+  .profile-page-wrapper {
+    display: flex;
+
+    flex-direction: column;
+
+    gap: 20px;
+
+    padding: 20px 15px;
+  }
+
+  .user-profile-section {
+    width: 100%;
+
+    padding: 28px 22px;
+  }
+
+  .profile-image {
+    width: 110px;
+
+    height: 110px;
+
+    font-size: 38px;
+  }
+
+  .heat-map-section {
+    width: 100%;
+
+    padding: 24px 18px;
+  }
+
+  .heatmap-header h2 {
+    font-size: 18px;
+  }
+
+  .activity-badge {
+    display: none;
+  }
+
+}
+
+
+/* =====================================================
+   SMALL MOBILE
+===================================================== */
+
+@media screen and (max-width: 450px) {
+
+  .profile-page-wrapper {
+    padding: 15px 10px;
+  }
+
+  .user-profile-section {
+    padding: 25px 18px;
+  }
+
+  .follower {
+    gap: 10px;
+
+    font-size: 12px;
+  }
+
+  .heat-map-section {
+    padding: 20px 14px;
+  }
+
+}
+

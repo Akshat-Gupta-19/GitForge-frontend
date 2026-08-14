@@ -1,0 +1,323 @@
+/* =========================
+   AUTH PAGE
+========================= */
+
+.login-wrapper {
+  min-height: 100vh;
+  width: 100%;
+
+  background-color: #0d1117;
+  color: #f0f6fc;
+
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica,
+    Arial, sans-serif;
+
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+
+  box-sizing: border-box;
+
+  padding: 40px 20px;
+}
+
+/* =========================
+   LOGO
+========================= */
+
+.login-logo-container {
+  width: 100%;
+
+  display: flex;
+  justify-content: center;
+  align-items: center;
+
+  margin-bottom: 25px;
+}
+
+.logo-login {
+  width: 55px;
+  height: 55px;
+
+  object-fit: contain;
+}
+
+/* =========================
+   AUTH CONTENT
+========================= */
+
+.login-box-wrapper {
+  width: 100%;
+  max-width: 380px;
+
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+
+  gap: 16px;
+
+  box-sizing: border-box;
+}
+
+/* =========================
+   HEADING
+========================= */
+
+.login-heading {
+  width: 100%;
+
+  display: flex;
+  justify-content: center;
+
+  margin-bottom: 5px;
+}
+
+/* Primer PageHeader text */
+
+.login-heading h1,
+.login-heading h2,
+.login-heading h3 {
+  color: #f0f6fc !important;
+}
+
+/* =========================
+   LOGIN / SIGNUP BOX
+========================= */
+
+.login-box {
+  width: 100%;
+
+  padding: 28px;
+
+  box-sizing: border-box;
+
+  background-color: #161b22;
+
+  border: 1px solid #30363d;
+  border-radius: 6px;
+
+  display: flex;
+  flex-direction: column;
+
+  gap: 22px;
+
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.25);
+}
+
+/* =========================
+   FORM GROUP
+========================= */
+
+.login-box > div {
+  width: 100%;
+}
+
+/* =========================
+   LABEL
+========================= */
+
+.label {
+  display: block;
+
+  margin-bottom: 8px;
+
+  color: #f0f6fc;
+
+  font-size: 14px;
+  font-weight: 500;
+
+  text-align: left;
+}
+
+/* =========================
+   INPUT
+========================= */
+
+.input {
+  width: 100%;
+  height: 42px;
+
+  padding: 0 12px;
+
+  box-sizing: border-box;
+
+  background-color: #0d1117;
+
+  border: 1px solid #30363d;
+  border-radius: 6px;
+
+  color: #f0f6fc;
+
+  font-size: 14px;
+
+  outline: none;
+
+  transition: 0.2s ease;
+}
+
+.input::placeholder {
+  color: #8b949e;
+}
+
+.input:hover {
+  border-color: #8b949e;
+}
+
+.input:focus {
+  border-color: #58a6ff;
+
+  box-shadow: 0 0 0 3px rgba(31, 111, 235, 0.25);
+}
+
+/* =========================
+   LOGIN / SIGNUP BUTTON
+========================= */
+
+.login-btn {
+  width: 100% !important;
+
+  height: 42px;
+
+  margin-top: 5px;
+
+  border-radius: 6px !important;
+
+  font-size: 14px !important;
+  font-weight: 600 !important;
+
+  cursor: pointer;
+
+  transition: 0.2s ease;
+}
+
+.login-btn:hover:not(:disabled) {
+  transform: translateY(-1px);
+}
+
+.login-btn:disabled {
+  cursor: not-allowed;
+
+  opacity: 0.6;
+}
+
+/* =========================
+   BOTTOM BOX
+========================= */
+
+.pass-box {
+  width: 100%;
+
+  box-sizing: border-box;
+
+  padding: 18px 20px;
+
+  background-color: transparent;
+
+  border: 1px solid #30363d;
+
+  border-radius: 6px;
+
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+.pass-box p {
+  margin: 0;
+
+  color: #8b949e;
+
+  font-size: 14px;
+
+  text-align: center;
+
+  line-height: 1.5;
+}
+
+.pass-box a {
+  color: #58a6ff;
+
+  text-decoration: none;
+
+  font-weight: 500;
+}
+
+.pass-box a:hover {
+  text-decoration: underline;
+}
+
+/* =========================
+   UNUSED / OLD CLASSES
+========================= */
+
+.submit-btn {
+  background-color: #238636;
+  border: none;
+
+  width: 100%;
+  height: 42px;
+
+  border-radius: 6px;
+
+  color: #ffffff;
+
+  font-weight: 600;
+
+  cursor: pointer;
+}
+
+.submit-btn:hover {
+  background-color: #2ea043;
+}
+
+.passkey-signin {
+  width: 100%;
+
+  min-height: 90px;
+
+  border: 1px solid #30363d;
+  border-radius: 6px;
+
+  display: flex;
+  justify-content: center;
+  align-items: center;
+
+  gap: 10px;
+
+  flex-direction: column;
+
+  box-sizing: border-box;
+}
+
+.passkey,
+.signup {
+  color: #58a6ff;
+  cursor: pointer;
+}
+
+/* =========================
+   MOBILE
+========================= */
+
+@media screen and (max-width: 500px) {
+  .login-wrapper {
+    padding: 25px 15px;
+  }
+
+  .login-box-wrapper {
+    max-width: 100%;
+  }
+
+  .login-box {
+    padding: 22px 18px;
+  }
+
+  .logo-login {
+    width: 48px;
+    height: 48px;
+  }
+
+  .pass-box {
+    padding: 16px 12px;
+  }
+}
