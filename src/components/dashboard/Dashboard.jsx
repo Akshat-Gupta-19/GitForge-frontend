@@ -17,7 +17,7 @@ const Dashboard = () => {
     const fetchRepositories = async () => {
       try {
         const response = await fetch(
-          `http://localhost:3002/repo/user/${userId}`
+          `https://gitforge-backend-mt12.onrender.com/repo/user/${userId}`
         );
 
         const data = await response.json();
@@ -39,7 +39,7 @@ const Dashboard = () => {
     const fetchSuggestedRepositories = async () => {
       try {
         const response = await fetch(
-          "http://localhost:3002/repo/all"
+          "https://gitforge-backend-mt12.onrender.com/repo/all"
         );
 
         const data = await response.json();

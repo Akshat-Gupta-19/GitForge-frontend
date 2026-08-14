@@ -20,7 +20,7 @@ const navigate = useNavigate();
         setLoading(true);
 
         const response = await fetch(
-          `http://localhost:3002/repo/${id}/files`
+          `https://gitforge-backend-mt12.onrender.com/repo/${id}/files`
         );
 
         const data = await response.json();
@@ -98,7 +98,7 @@ const navigate = useNavigate();
       setFileContent("");
 
       const response = await fetch(
-        `http://localhost:3002/repo/${id}/file?path=${encodeURIComponent(
+        `https://gitforge-backend-mt12.onrender.com/repo/${id}/file?path=${encodeURIComponent(
           filePath
         )}`
       );

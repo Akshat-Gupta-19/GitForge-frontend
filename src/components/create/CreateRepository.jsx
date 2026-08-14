@@ -30,7 +30,7 @@ const CreateRepository = () => {
     try {
       setLoading(true);
 
-      const response = await axios.post("http://localhost:3002/repo/create", {
+      const response = await axios.post("https://gitforge-backend-mt12.onrender.com/repo/create", {
         owner: userId,
         name: name.trim(),
         description: description.trim(),
@@ -52,7 +52,7 @@ const CreateRepository = () => {
           formData.append("files", file, file.webkitRelativePath || file.name);
         });
 
-        await axios.post("http://localhost:3002/repo/upload-files", formData);
+        await axios.post("https://gitforge-backend-mt12.onrender.com/repo/upload-files", formData);
       }
 
       console.log("Repository created:", response.data);
