@@ -4,6 +4,7 @@ import React, {
   useState,
 } from "react";
 import { useParams, useNavigate } from "react-router-dom";
+import axios from "axios";
 import "./repository.css";
 
 const API_URL = "https://gitforge-backend-mt12.onrender.com";
@@ -18,6 +19,7 @@ const RepositoryDetails = () => {
   const [fileContent, setFileContent] = useState("");
   const [loading, setLoading] = useState(true);
   const [fileLoading, setFileLoading] = useState(false);
+  const [deleting, setDeleting] = useState(false);
 
   // Fetch repository files
   useEffect(() => {
@@ -60,6 +62,49 @@ const RepositoryDetails = () => {
       fetchFiles();
     }
   }, [id]);
+
+  // Delete repository
+  const handleDeleteRepository = async () => {
+    const confirmed = window.confirm(
+      "Are you sure you want to delete this repository?\n\nThis will permanently delete the repository and all its files."
+    );
+
+    if (!confirmed) {
+      return;
+    }
+
+    try {
+      setDeleting(true);
+
+      const response = await axios.delete(
+        `${API_URL}/repo/delete/${id}`
+      );
+
+      console.log(
+        "Delete repository response:",
+        response.data
+      );
+
+      alert(
+        response.data?.message ||
+          "Repository deleted successfully!"
+      );
+
+      navigate("/");
+    } catch (err) {
+      console.error(
+        "Error deleting repository:",
+        err
+      );
+
+      alert(
+        err.response?.data?.error ||
+          "Failed to delete repository!"
+      );
+    } finally {
+      setDeleting(false);
+    }
+  };
 
   // Create folders and files for current directory
   const currentItems = useMemo(() => {
@@ -202,6 +247,7 @@ const RepositoryDetails = () => {
 
       {/* Header */}
       <div className="repository-header">
+
         <div>
           <div className="repository-title-row">
 
@@ -217,6 +263,18 @@ const RepositoryDetails = () => {
             Browse repository files and source code
           </p>
         </div>
+
+        {/* Delete Button */}
+        <button
+          className="delete-repository-btn"
+          onClick={handleDeleteRepository}
+          disabled={deleting}
+        >
+          {deleting
+            ? "Deleting..."
+            : "Delete Repository"}
+        </button>
+
       </div>
 
       {/* Breadcrumb */}
