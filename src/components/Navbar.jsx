@@ -8,7 +8,7 @@ const Navbar = () => {
       <Link to="/">
         <div>
           <img
-            src="../../public/image.png"
+            src="./image.png"
             alt="GitForge Logo"
             style={{ width: "12%", height: "100%" }}
           />
