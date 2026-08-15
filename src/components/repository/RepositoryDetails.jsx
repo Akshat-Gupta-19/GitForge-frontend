@@ -2,8 +2,11 @@ import React, { useEffect, useMemo, useState } from "react";
 import { useParams, useNavigate } from "react-router-dom";
 import "./repository.css";
 
+const API_URL = "https://gitforge-backend-mt12.onrender.com";
+
 const RepositoryDetails = () => {
   const { id } = useParams();
+  const navigate = useNavigate();
 
   const [files, setFiles] = useState([]);
   const [currentPath, setCurrentPath] = useState("");
@@ -12,32 +15,41 @@ const RepositoryDetails = () => {
   const [loading, setLoading] = useState(true);
   const [fileLoading, setFileLoading] = useState(false);
 
-const navigate = useNavigate();
-
+  // ------------------------------------
+  // Fetch all repository files
+  // ------------------------------------
   useEffect(() => {
     const fetchFiles = async () => {
       try {
         setLoading(true);
 
-        const response = await fetch(
-          `https://gitforge-backend-mt12.onrender.com/repo/${id}/files`
-        );
+        const response = await fetch(`${API_URL}/repo/${id}/files`);
 
         const data = await response.json();
 
-        if (response.ok) {
-          setFiles(data.files || []);
+        console.log("Repository files response:", data);
+
+        if (!response.ok) {
+          throw new Error(data?.error || "Failed to fetch repository files");
         }
+
+        setFiles(data.files || []);
       } catch (err) {
         console.error("Error fetching repository files:", err);
+        setFiles([]);
       } finally {
         setLoading(false);
       }
     };
 
-    fetchFiles();
+    if (id) {
+      fetchFiles();
+    }
   }, [id]);
 
+  // ------------------------------------
+  // Build current folder view
+  // ------------------------------------
   const currentItems = useMemo(() => {
     const folders = new Set();
     const currentFiles = [];
@@ -45,6 +57,7 @@ const navigate = useNavigate();
     files.forEach((file) => {
       const filePath = file.name;
 
+      // Ignore files outside current folder
       if (currentPath && !filePath.startsWith(`${currentPath}/`)) {
         return;
       }
@@ -53,37 +66,50 @@ const navigate = useNavigate();
         ? filePath.slice(currentPath.length + 1)
         : filePath;
 
-      if (!remainingPath) return;
+      if (!remainingPath) {
+        return;
+      }
 
       const parts = remainingPath.split("/");
 
+      // Folder
       if (parts.length > 1) {
         folders.add(parts[0]);
-      } else {
+      }
+
+      // File
+      else {
         currentFiles.push(file);
       }
     });
 
     return {
-      folders: Array.from(folders),
+      folders: Array.from(folders).sort(),
       files: currentFiles,
     };
   }, [files, currentPath]);
 
+  // ------------------------------------
+  // Open folder
+  // ------------------------------------
   const handleFolderClick = (folderName) => {
-    const newPath = currentPath
-      ? `${currentPath}/${folderName}`
-      : folderName;
+    const newPath = currentPath ? `${currentPath}/${folderName}` : folderName;
 
     setCurrentPath(newPath);
     setSelectedFile(null);
     setFileContent("");
   };
 
+  // ------------------------------------
+  // Go back one folder
+  // ------------------------------------
   const handleBack = () => {
-    if (!currentPath) return;
+    if (!currentPath) {
+      return;
+    }
 
     const parts = currentPath.split("/");
+
     parts.pop();
 
     setCurrentPath(parts.join("/"));
@@ -91,6 +117,9 @@ const navigate = useNavigate();
     setFileContent("");
   };
 
+  // ------------------------------------
+  // Fetch selected file content
+  // ------------------------------------
   const handleFileClick = async (filePath) => {
     try {
       setFileLoading(true);
@@ -98,18 +127,18 @@ const navigate = useNavigate();
       setFileContent("");
 
       const response = await fetch(
-        `https://gitforge-backend-mt12.onrender.com/repo/${id}/file?path=${encodeURIComponent(
-          filePath
-        )}`
+        `${API_URL}/repo/${id}/file?path=${encodeURIComponent(filePath)}`,
       );
 
       const data = await response.json();
 
-      if (response.ok) {
-        setFileContent(data.content);
-      } else {
-        setFileContent("Unable to load file.");
+      console.log("File response:", data);
+
+      if (!response.ok) {
+        throw new Error(data?.error || "Unable to load file.");
       }
+
+      setFileContent(data.content || "");
     } catch (err) {
       console.error("Error fetching file:", err);
       setFileContent("Unable to load file.");
@@ -118,11 +147,15 @@ const navigate = useNavigate();
     }
   };
 
+  // ------------------------------------
+  // Breadcrumb navigation
+  // ------------------------------------
   const handleBreadcrumbClick = (index) => {
     if (index === -1) {
       setCurrentPath("");
     } else {
       const parts = currentPath.split("/");
+
       setCurrentPath(parts.slice(0, index + 1).join("/"));
     }
 
@@ -130,25 +163,25 @@ const navigate = useNavigate();
     setFileContent("");
   };
 
+  // ------------------------------------
+  // Loading state
+  // ------------------------------------
   if (loading) {
     return (
       <div className="repository-page">
-        <div className="repository-loading">
-          Loading repository...
-        </div>
+        <div className="repository-loading">Loading repository...</div>
       </div>
     );
   }
 
   return (
     <div className="repository-page">
-
       {/* Header */}
-
       <div className="repository-header">
         <div>
           <div className="repository-title-row">
             <span className="repository-icon">◆</span>
+
             <h1>Repository</h1>
           </div>
 
@@ -157,59 +190,56 @@ const navigate = useNavigate();
       </div>
 
       {/* Breadcrumb */}
-
       <div className="repository-breadcrumb">
-
-        <button
-            className="back-button"
-            onClick={() => navigate("/")}
-            >
-            ← Back
+        <button className="back-button" onClick={() => navigate("/")}>
+          ← Back
         </button>
 
-        <div className="breadcrumb-path">
+        <button
+          className="breadcrumb-item root"
+          onClick={() => handleBreadcrumbClick(-1)}
+        >
+          Home
+        </button>
 
-          <span
-            className="breadcrumb-item root"
-            onClick={() => handleBreadcrumbClick(-1)}
-          >
-            Home
-          </span>
+        {currentPath &&
+          currentPath.split("/").map((part, index) => (
+            <React.Fragment key={`${part}-${index}`}>
+              <span className="breadcrumb-separator">/</span>
 
-          {currentPath &&
-            currentPath.split("/").map((part, index) => (
-              <React.Fragment key={index}>
-                <span className="breadcrumb-separator">/</span>
-
-                <span
-                  className="breadcrumb-item"
-                  onClick={() => handleBreadcrumbClick(index)}
-                >
-                  {part}
-                </span>
-              </React.Fragment>
-            ))}
-        </div>
+              <button
+                className="breadcrumb-item"
+                onClick={() => handleBreadcrumbClick(index)}
+              >
+                {part}
+              </button>
+            </React.Fragment>
+          ))}
       </div>
 
       {/* Main Content */}
-
       <div className="repository-content">
-
         {/* File Explorer */}
-
         <div className="file-explorer">
-
           <div className="explorer-header">
             <span>Files</span>
+
             <span className="file-count">
-              {currentItems.folders.length +
-                currentItems.files.length}
+              {currentItems.folders.length + currentItems.files.length}
             </span>
           </div>
 
           <div className="file-list">
+            {/* Back button inside folders */}
+            {currentPath && (
+              <div className="file-row folder-row" onClick={handleBack}>
+                <span className="file-icon">↩️</span>
 
+                <span className="file-name">..</span>
+              </div>
+            )}
+
+            {/* Folders */}
             {currentItems.folders.map((folder) => (
               <div
                 key={`folder-${folder}`}
@@ -217,56 +247,48 @@ const navigate = useNavigate();
                 onClick={() => handleFolderClick(folder)}
               >
                 <span className="file-icon">📁</span>
+
                 <span className="file-name">{folder}</span>
               </div>
             ))}
 
+            {/* Files */}
             {currentItems.files.map((file) => (
               <div
                 key={file.key}
                 className={`file-row ${
-                  selectedFile === file.name
-                    ? "selected-file"
-                    : ""
+                  selectedFile === file.name ? "selected-file" : ""
                 }`}
                 onClick={() => handleFileClick(file.name)}
               >
                 <span className="file-icon">📄</span>
 
-                <span className="file-name">
-                  {file.name.split("/").pop()}
-                </span>
+                <span className="file-name">{file.name.split("/").pop()}</span>
               </div>
             ))}
 
+            {/* Empty */}
             {currentItems.folders.length === 0 &&
               currentItems.files.length === 0 && (
-                <div className="empty-files">
-                  No files found.
-                </div>
+                <div className="empty-files">No files found.</div>
               )}
           </div>
         </div>
 
         {/* Code Viewer */}
-
         <div className="code-viewer">
-
           {selectedFile ? (
             <>
               <div className="code-header">
                 <span className="code-file-icon">📄</span>
+
                 <span>{selectedFile}</span>
               </div>
 
               {fileLoading ? (
-                <div className="code-loading">
-                  Loading file...
-                </div>
+                <div className="code-loading">Loading file...</div>
               ) : (
-                <pre className="code-content">
-                  {fileContent}
-                </pre>
+                <pre className="code-content">{fileContent}</pre>
               )}
             </>
           ) : (
@@ -275,14 +297,10 @@ const navigate = useNavigate();
 
               <h3>Select a file</h3>
 
-              <p>
-                Choose a file from the explorer to view its
-                source code.
-              </p>
+              <p>Choose a file from the explorer to view its source code.</p>
             </div>
           )}
         </div>
-
       </div>
     </div>
   );

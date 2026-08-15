@@ -4,6 +4,8 @@ import { useNavigate } from "react-router-dom";
 import Navbar from "../Navbar";
 import "./createRepository.css";
 
+const API_URL = "https://gitforge-backend-mt12.onrender.com";
+
 const CreateRepository = () => {
   const navigate = useNavigate();
 
@@ -15,8 +17,9 @@ const CreateRepository = () => {
 
   const handleCreateRepository = async (e) => {
     e.preventDefault();
-    
+
     const userId = localStorage.getItem("userId");
+
     if (!userId) {
       alert("User not logged in!");
       return;
@@ -30,37 +33,62 @@ const CreateRepository = () => {
     try {
       setLoading(true);
 
-      const response = await axios.post("https://gitforge-backend-mt12.onrender.com/repo/create", {
+      // ------------------------------------
+      // STEP 1: Create repository in MongoDB
+      // ------------------------------------
+      const response = await axios.post(`${API_URL}/repo/create`, {
         owner: userId,
         name: name.trim(),
         description: description.trim(),
-        visibility: visibility,
+        visibility,
       });
 
-      const repositoryId = response.data.repositoryID;
+      console.log("Create repository response:", response.data);
+
+      // IMPORTANT:
+      // Backend returns repositoryId (small d)
+      const repositoryId = response.data.repositoryId;
 
       if (!repositoryId) {
-        throw new Error("Repository ID not received!");
+        throw new Error("Repository ID not received from server!");
       }
 
+      console.log("Repository ID:", repositoryId);
+
+      // ------------------------------------
+      // STEP 2: Upload project files to S3
+      // ------------------------------------
       if (files.length > 0) {
         const formData = new FormData();
 
         formData.append("repositoryId", repositoryId);
 
         files.forEach((file) => {
-          formData.append("files", file, file.webkitRelativePath || file.name);
+          // Preserve folder structure
+          const filePath = file.webkitRelativePath || file.name;
+
+          formData.append("files", file, filePath);
         });
 
-        await axios.post("https://gitforge-backend-mt12.onrender.com/repo/upload-files", formData);
+        console.log("Uploading files:", files.length);
+
+        const uploadResponse = await axios.post(
+          `${API_URL}/repo/upload-files`,
+          formData,
+        );
+
+        console.log("Upload response:", uploadResponse.data);
       }
 
-      console.log("Repository created:", response.data);
-
+      // ------------------------------------
+      // STEP 3: Success
+      // ------------------------------------
       alert("Repository created successfully!");
 
       setName("");
       setDescription("");
+      setVisibility(true);
+      setFiles([]);
 
       navigate("/");
     } catch (err) {
@@ -69,11 +97,11 @@ const CreateRepository = () => {
       if (err.response) {
         alert(
           err.response.data?.error ||
-            err.response.data ||
+            err.response.data?.message ||
             "Failed to create repository!",
         );
       } else {
-        alert("Server error! Please try again.");
+        alert(err.message || "Server error! Please try again.");
       }
     } finally {
       setLoading(false);
@@ -100,7 +128,6 @@ const CreateRepository = () => {
             onSubmit={handleCreateRepository}
           >
             {/* Repository Name */}
-
             <div className="form-group">
               <label htmlFor="repo-name">
                 Repository name <span>*</span>
@@ -113,13 +140,13 @@ const CreateRepository = () => {
                 value={name}
                 onChange={(e) => setName(e.target.value)}
                 autoComplete="off"
+                disabled={loading}
               />
 
               <small>Great repository names are short and memorable.</small>
             </div>
 
             {/* Description */}
-
             <div className="form-group">
               <label htmlFor="repo-description">
                 Description <span className="optional">(optional)</span>
@@ -131,10 +158,11 @@ const CreateRepository = () => {
                 value={description}
                 onChange={(e) => setDescription(e.target.value)}
                 rows="4"
+                disabled={loading}
               />
             </div>
 
-            {/* Project files */}
+            {/* Project Files */}
             <div className="form-group">
               <label htmlFor="project-files">Project files</label>
 
@@ -144,15 +172,23 @@ const CreateRepository = () => {
                 webkitdirectory=""
                 directory=""
                 multiple
-                onChange={(e) => setFiles(Array.from(e.target.files))}
-                style={{height:"100%"}}
+                onChange={(e) => {
+                  setFiles(Array.from(e.target.files));
+                }}
+                disabled={loading}
+                style={{ height: "100%" }}
               />
 
               <small>Select your complete project folder.</small>
+
+              {files.length > 0 && (
+                <small>
+                  {files.length} file{files.length > 1 ? "s" : ""} selected.
+                </small>
+              )}
             </div>
 
             {/* Visibility */}
-
             <div className="visibility-section">
               <h3>Visibility</h3>
 
@@ -162,6 +198,7 @@ const CreateRepository = () => {
                   name="visibility"
                   checked={visibility === true}
                   onChange={() => setVisibility(true)}
+                  disabled={loading}
                 />
 
                 <div>
@@ -177,6 +214,7 @@ const CreateRepository = () => {
                   name="visibility"
                   checked={visibility === false}
                   onChange={() => setVisibility(false)}
+                  disabled={loading}
                 />
 
                 <div>
@@ -188,7 +226,6 @@ const CreateRepository = () => {
             </div>
 
             {/* Buttons */}
-
             <div className="create-repository-actions">
               <button
                 type="button"
